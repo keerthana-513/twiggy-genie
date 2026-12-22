@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import type { User } from "@/lib/auth";
+import { ALLERGENS, CITIES } from "@/lib/options";
 
 // Sends JSON to our API and throws the server's error message if it fails.
 async function api(path: string, method: string, body?: unknown) {
@@ -40,14 +41,15 @@ export default function Home() {
 
   function saveProfile(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const data = new FormData(e.currentTarget);
+    const f = Object.fromEntries(data) as Record<string, string>;
     run(async () => {
       await api("/api/profile", "PUT", {
         ...f,
         lat: Number(f.lat),
         lng: Number(f.lng),
         budget: Number(f.budget),
-        allergens: f.allergens.split(",").map((a) => a.trim()).filter(Boolean),
+        allergens: data.getAll("allergens"),
       });
       setMessage("Profile saved");
     });
@@ -82,7 +84,11 @@ export default function Home() {
         <form onSubmit={saveProfile}>
           <h2>Your profile</h2>
           <label>Address<input name="address" required minLength={3} defaultValue={user.address ?? ""} /></label>
-          <label>City<input name="city" required minLength={2} defaultValue={user.city ?? ""} /></label>
+          <label>City
+            <select name="city" defaultValue={user.city ?? "Chennai"}>
+              {CITIES.map((c) => <option key={c}>{c}</option>)}
+            </select>
+          </label>
           <div className="row">
             <label>Latitude<input id="lat" name="lat" type="number" step="any" required defaultValue={user.lat ?? ""} /></label>
             <label>Longitude<input id="lng" name="lng" type="number" step="any" required defaultValue={user.lng ?? ""} /></label>
@@ -96,7 +102,15 @@ export default function Home() {
               <option value="nonveg">Non-vegetarian</option>
             </select>
           </label>
-          <label>Allergens, separated by commas<input name="allergens" defaultValue={user.allergens.join(", ")} /></label>
+          <fieldset>
+            <legend>Allergens</legend>
+            {ALLERGENS.map((a) => (
+              <label key={a} className="check">
+                <input type="checkbox" name="allergens" value={a} defaultChecked={user.allergens.includes(a)} />
+                {a.replace("_", " ")}
+              </label>
+            ))}
+          </fieldset>
           <label>Default budget (₹)<input name="budget" type="number" min={1} required defaultValue={user.budget} /></label>
           <button>Save profile</button>
           <button type="button" className="plain"

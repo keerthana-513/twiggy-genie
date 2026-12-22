@@ -12,3 +12,6 @@ button { font: inherit; padding: 0.7rem 1.2rem; border: 1px solid var(--ink); ba
 button.plain { background: transparent; color: var(--ink); }
 button:disabled { opacity: 0.5; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+label.check { display: flex; align-items: center; gap: 0.4rem; }
+label.check input { width: auto; accent-color: var(--ink); }
