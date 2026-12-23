@@ -37,6 +37,7 @@ export function buildTools(user: User) {
     search_restaurants: tool({
       description: "Find open restaurants with dishes that are safe for this user. Prices are in rupees.",
       inputSchema: {
+        query: z.string().max(60).optional().describe("Dish or restaurant name, e.g. 'chicken biryani', or 'dessert'"),
         cuisine: z.string().max(40).optional(),
         veg_only: z.boolean().optional(),
         max_price: z.number().min(0).optional(),
@@ -50,7 +51,7 @@ export function buildTools(user: User) {
       run: (a) => {
         requireAddress(user);
         return { restaurants: searchRestaurants(user, {
-          cuisine: a.cuisine, vegOnly: a.veg_only, maxPrice: a.max_price,
+          query: a.query, cuisine: a.cuisine, vegOnly: a.veg_only, maxPrice: a.max_price,
           minRating: a.min_rating, maxEta: a.max_eta, minSpice: a.min_spice,
         }) };
       },

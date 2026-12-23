@@ -1,28 +1,52 @@
-:root { --bg: #dde3e8; --ink: #3a0f34; }
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap");
+
+:root { --ice: #e6ebf0; --frost: #f8fafc; --silver: #c3ccd6; --plum: #3b0f37; --deep: #25071f; --mauve: #6d3f68; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, sans-serif; }
-main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.25rem; }
-h1, h2 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 400; line-height: 1.2; }
-h1 { font-size: 2.8rem; margin: 0 0 2.5rem; }
-form { display: grid; gap: 1.25rem; }
-label { display: grid; gap: 0.3rem; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(165deg, var(--frost), var(--ice) 45%, var(--silver)) fixed; color: var(--deep); font: 16px/1.6 Figtree, system-ui, sans-serif; }
+h1, h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; color: var(--plum); }
+h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.5rem; }
+h2 { font-size: 1.4rem; margin: 0.5rem 0; }
+a { color: var(--plum); font-weight: 600; text-underline-offset: 4px; }
+
+/* Login and profile */
+main { max-width: 33rem; margin: 3rem auto; padding: 2.25rem; background: var(--frost); border: 1px solid var(--silver); border-radius: 28px; box-shadow: 0 30px 60px -35px rgb(59 15 55 / 0.55); }
+main:has(input[name="password"]) h1 { margin: -2.25rem -2.25rem 2rem; padding: 3rem 2.25rem 2.25rem; background: var(--plum); color: var(--frost); border-radius: 27px 27px 50% 50% / 27px 27px 24px 24px; }
+main:has(input[name="password"]) h1::after { content: "Tell Genie what you’re craving."; display: block; margin-top: 0.75rem; font: 400 1.05rem/1.5 Figtree, system-ui, sans-serif; letter-spacing: 0; color: var(--silver); }
+form { display: grid; gap: 1.1rem; }
+label { display: grid; gap: 0.35rem; font-weight: 600; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-input, select { width: 100%; font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 0.4rem 0; }
-button { font: inherit; padding: 0.7rem 1.2rem; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
-button.plain { background: transparent; color: var(--ink); }
-button:disabled { opacity: 0.5; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
-label.check { display: flex; align-items: center; gap: 0.4rem; }
-label.check input { width: auto; accent-color: var(--ink); }
-a { color: var(--ink); }
-main.genie { max-width: 62rem; display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: start; }
-.genie h1 { margin-bottom: 0.5rem; }
-.genie .user > p { text-align: right; font-style: italic; }
-.genie .assistant p { white-space: pre-wrap; }
-.genie small { display: block; opacity: 0.7; }
-.composer { grid-template-columns: 1fr auto; margin-top: 2rem; }
-aside { position: sticky; top: 1rem; border-top: 1px solid var(--ink); }
+input, select { width: 100%; font: inherit; font-weight: 400; color: var(--deep); background: #fff; border: 1px solid var(--silver); border-radius: 12px; padding: 0.7rem 0.9rem; }
+button { font: inherit; font-weight: 600; padding: 0.75rem 1.4rem; border: 1px solid var(--plum); border-radius: 999px; background: var(--plum); color: var(--frost); cursor: pointer; transition: background 0.2s; }
+button:hover { background: var(--mauve); }
+button.plain { background: transparent; color: var(--plum); border-color: var(--silver); }
+button.plain:hover { background: var(--ice); }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 2px solid var(--mauve); outline-offset: 2px; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+legend { font-weight: 600; margin-bottom: 0.5rem; }
+label.check { display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; border: 1px solid var(--silver); border-radius: 999px; font-weight: 400; text-transform: capitalize; }
+label.check:has(:checked) { background: var(--plum); border-color: var(--plum); color: var(--frost); }
+label.check input { width: auto; accent-color: var(--mauve); }
+
+/* Genie chat */
+main.genie { max-width: 66rem; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2.5rem; align-items: start; }
+.genie h1 { margin-bottom: 0.25rem; }
+.genie .user, .genie .assistant { display: flex; flex-direction: column; align-items: flex-start; margin: 1rem 0; }
+.genie .user { align-items: flex-end; }
+.genie .user > p, .genie .assistant > p { max-width: 85%; margin: 0.25rem 0; padding: 0.7rem 1.1rem; border-radius: 20px; white-space: pre-wrap; }
+.genie .user > p { background: var(--plum); color: var(--frost); border-bottom-right-radius: 4px; }
+.genie .assistant > p { background: var(--ice); border-bottom-left-radius: 4px; }
+.genie small { color: var(--mauve); }
+.composer { grid-template-columns: 1fr auto; gap: 0.6rem; margin-top: 2rem; position: sticky; bottom: 0; padding: 0.75rem 0; background: var(--frost); }
+.composer input { border-radius: 999px; padding-inline: 1.25rem; }
+aside { position: sticky; top: 1rem; padding: 1.25rem 1.5rem; background: var(--deep); color: var(--ice); border-radius: 20px; }
+aside h2 { color: var(--frost); padding-bottom: 0.75rem; border-bottom: 2px dashed var(--mauve); }
 .line { display: flex; justify-content: space-between; gap: 1rem; }
-.total { font-weight: 600; }
-@media (max-width: 45rem) { main.genie { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+.total { font-weight: 600; font-size: 1.25rem; padding-top: 0.75rem; border-top: 2px dashed var(--mauve); }
+
+@media (max-width: 48rem) {
+  main { margin: 0 auto; border: 0; border-radius: 0; min-height: 100vh; padding: 1.5rem; }
+  main:has(input[name="password"]) h1 { margin: -1.5rem -1.5rem 1.75rem; padding: 3rem 1.5rem 2rem; border-radius: 0 0 28px 28px; }
+  main.genie { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; }
+}

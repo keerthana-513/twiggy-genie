@@ -1,0 +1,41 @@
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; padding: 0.9rem clamp(1rem, 4vw, 3rem); background: var(--deep); }
+nav strong { margin-right: auto; color: var(--frost); font-size: 1.25rem; }
+nav a { color: var(--silver); text-decoration: none; }
+nav a[aria-current] { color: #fff; border-bottom: 2px solid var(--silver); }
+body:has(input[name="password"]) nav { display: none; }
+main.app { max-width: 78rem; margin: 0 auto; padding: 2rem 1.25rem; background: none; border: 0; box-shadow: none; min-height: 0; }
+main.shop { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; }
+.grid article, button.card { display: block; padding: 0 0 0.5rem; overflow: hidden; text-align: left; font-weight: 400; color: var(--deep); background: var(--frost); border: 1px solid var(--silver); border-radius: 20px; }
+button.card:hover { background: #fff; border-color: var(--mauve); }
+.grid h3, .grid p { margin: 0.35rem 1rem; }
+.pic { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; font-size: 4.5rem; background: radial-gradient(circle at 30% 25%, #fff, var(--silver) 60%, var(--mauve)); }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+h3 i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; border-radius: 50%; background: #b3261e; }
+h3 i.veg { background: #1b7f3b; }
+h3 i.egg { background: #d18b00; }
+.qty { display: flex; gap: 0.5rem; align-items: center; }
+.qty button { padding: 0 0.6rem; }
+aside button { background: var(--silver); border-color: var(--silver); color: var(--deep); }
+.order { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; margin-bottom: 1rem; padding: 1rem; background: var(--frost); border: 1px solid var(--silver); border-radius: 20px; }
+.order .pic { border-radius: 14px; font-size: 3rem; aspect-ratio: 1; }
+.order h3, .order p { margin: 0.2rem 0; }
+.status { text-transform: capitalize; color: var(--mauve); font-weight: 600; }
+.note { color: #8a1c3d; font-weight: 600; }
+@media (max-width: 48rem) { main.shop { grid-template-columns: minmax(0, 1fr); } .order { grid-template-columns: 5rem minmax(0, 1fr); } }
+
+/* Glass effect: soft colour behind, frosted panels in front */
+body { background: radial-gradient(40rem 30rem at 8% 18%, rgb(109 63 104 / 0.38), transparent 70%), radial-gradient(38rem 32rem at 92% 75%, rgb(59 15 55 / 0.28), transparent 70%), #e6ebf0 fixed; }
+nav { position: sticky; top: 0; z-index: 5; background: rgb(37 7 31 / 0.78); }
+.grid article, button.card, .order, main:not(.app), main.genie, .chips button.plain { background: rgb(255 255 255 / 0.45); border: 1px solid rgb(255 255 255 / 0.75); box-shadow: 0 18px 40px -24px rgb(59 15 55 / 0.45); }
+aside { background: rgb(37 7 31 / 0.8); border: 1px solid rgb(255 255 255 / 0.18); }
+nav, aside, .grid article, button.card, .order, main:not(.app), main.genie, .chips button.plain { -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+.composer { background: transparent; }
+.shop aside { top: 5rem; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; margin-bottom: 1.5rem; border-radius: 32px; background: linear-gradient(135deg, rgb(59 15 55 / 0.96), rgb(109 63 104 / 0.82)); color: var(--frost); }
+.hero > div:first-child { padding: 2.5rem; }
+.hero h1 { color: var(--frost); font-size: clamp(2rem, 4vw, 3.25rem); margin-bottom: 0.5rem; }
+.hero a { display: inline-block; padding: 0.7rem 1.5rem; border-radius: 999px; background: var(--silver); color: var(--deep); text-decoration: none; }
+.hero .pic { aspect-ratio: auto; min-height: 15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+@media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } }

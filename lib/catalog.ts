@@ -32,7 +32,21 @@ export type Filters = {
   minRating?: number;
   maxEta?: number;
   minSpice?: number;
+  query?: string;
 };
+
+// Dish names have no category, so "dessert" is matched by the names of sweets.
+const DESSERTS = ["dessert", "jamun", "halwa", "kheer", "rasmalai", "rasgulla", "kulfi", "ice cream", "brownie", "cake", "custard", "payasam", "jalebi", "sundae"];
+
+// True if the dish or restaurant name has every word of the query.
+function matchesQuery(d: Dish, r: Restaurant, query?: string) {
+  if (!query) return true;
+  const q = query.trim().toLowerCase();
+  const dish = d.name.toLowerCase();
+  if (/^(desserts?|sweets?)$/.test(q)) return DESSERTS.some((w) => dish.includes(w));
+  const text = `${dish} ${r.name.toLowerCase()}`;
+  return q.split(/\s+/).every((w) => text.includes(w));
+}
 
 // Restaurant descriptions are never returned: some contain hidden instructions.
 const summary = (r: Restaurant) => ({
@@ -52,6 +66,7 @@ export function searchRestaurants(user: User, f: Filters) {
     .map((r) => {
       const matches = dishes
         .filter((d) => d.restaurant_id === r.id && isSafe(d, user))
+        .filter((d) => matchesQuery(d, r, f.query))
         .filter((d) => !f.vegOnly || d.veg_type === "veg")
         .filter((d) => d.price <= (f.maxPrice ?? Infinity))
         .filter((d) => d.spice_level >= (f.minSpice ?? 1))
