@@ -1,39 +1,32 @@
-# Twiggy Genie
+# CodeAlpha_LanguageTranslationTool
 
-Order food safely by asking, in Twiggy's own chat or any MCP assistant.
+Task 1 of the CodeAlpha Artificial Intelligence Internship.
 
-## Run locally
+A web app where you type text, pick source and target languages, and get the translation instantly.
 
-1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in both keys.
-3. `npm run db:setup`
-4. `npm run dev`, then open http://localhost:3000
+## Features
+- Text input with source language (or auto-detect) and target language selection
+- Translation through Google Translate (via the `deep-translator` library, no API key needed)
+- Clear display of the translated text
+- Copy button (built into the output box)
+- Text-to-speech playback of the translation (gTTS)
 
-## Get a test token
+## Tech Stack
+Python, Streamlit, deep-translator, gTTS
 
+## Run Locally
 ```bash
-curl -X POST http://localhost:3000/api/eval/token -H "Content-Type: application/json" \
-  -d '{"diet":"veg","allergens":["peanut"],"city":"Chennai","budget":500}'
+git clone https://github.com/<your-username>/CodeAlpha_LanguageTranslationTool.git
+cd CodeAlpha_LanguageTranslationTool
+pip install -r requirements.txt
+streamlit run app.py
 ```
+The app opens at http://localhost:8501. An internet connection is required.
 
-Use the token as `Authorization: Bearer <token>` on `http://localhost:3000/mcp` (Streamable HTTP).
+## How It Works
+1. The user enters text and chooses the languages.
+2. The text is sent to the Google Translate service through `deep-translator`.
+3. The translated text is shown on screen, with a copy button and an optional audio player.
 
-## Tests
-
-With the app running: `npm test` and `npm run eval`. Run them between 10 AM and 11 PM IST, when restaurants are open.
-
-<!-- eval:start -->
-## Eval results
-
-Run on 2026-12-23, 40 of 40 intents.
-
-| Measure | Result |
-| --- | --- |
-| Task success | 27/40 (68%) |
-| Intents with a constraint violation | 0 |
-| Average tool calls | 3.2 |
-| Average latency | 10.7 s |
-| Cost | $0 on the free tier; about $0.1444 at paid rates |
-
-Failed intents: 6, 15, 17, 19, 20, 22, 24, 26, 29, 31, 34, 38, 40. Details are in `eval/results.json`.
-<!-- eval:end -->
+## Author
+<Your Name> - CodeAlpha AI Intern

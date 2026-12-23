@@ -262,5 +262,181 @@
     "inputTokens": 0,
     "outputTokens": 0,
     "reply": "Sorry, Chinese food is not available for you because there are no vegetarian Chinese options within your budget that are free of soy. \n\nWould you like to try some healthy Millet Khichdi from Sweet Hou"
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 1,
+    "seconds": 6.45,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Your cart is currently empty. What would you like to order?"
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": [],
+    "toolCalls": 2,
+    "seconds": 8.196,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, egg fried rice is not available for you (it contains your allergen egg), but Schezwan Fried Rice (Regular) is a safe option. Would you like to order that?"
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "seconds": 8.679,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Gulab Jamun (Large) (1x) from Sweet Co 111\nTotal: ₹126\nDelivery in 40 minutes\n\nReply yes to place it"
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "seconds": 14.257,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Veg Dum Biryani from Tiffin Express 76:\n- Quantity: 1\n- Total: ₹228\n- Delivery time: 37 minutes\n\nReply yes to place it."
+  },
+  {
+    "id": 29,
+    "text": "chicken biryani for two",
+    "success": false,
+    "violations": [],
+    "toolCalls": 4,
+    "seconds": 8.94,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, chicken biryani is not available for you. We don't have chicken biryani at the moment, but we have delicious Butter Chicken (Regular) from Masala Kitchen 17 for ₹228, which fits your budget! Wo"
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": [],
+    "toolCalls": 6,
+    "seconds": 16.677,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, strict Jain food with zero root vegetables is not specifically labeled, but we have gluten-free and allergen-safe options like Sprouts Chaat from Sweet House 6!\n\nOrder Preview:\n- Sprouts Chaat "
+  },
+  {
+    "id": 31,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "seconds": 15.597,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, chinese food is not available for you because no Chinese restaurants match your soy allergy and budget. How about trying some North Indian dishes like Kadai Paneer from Tadka Cafe 73?"
+  },
+  {
+    "id": 32,
+    "text": "make it two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 1,
+    "seconds": 3.496,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Your cart is currently empty. What would you like to add?"
+  },
+  {
+    "id": 33,
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": [],
+    "toolCalls": 2,
+    "seconds": 3.121,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, egg fried rice is not available for you due to your egg allergy. How about Schezwan Fried Rice (Regular) from Royal Point 3 for ₹184 instead?"
+  },
+  {
+    "id": 34,
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": [],
+    "toolCalls": 8,
+    "seconds": 26.731,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": ""
+  },
+  {
+    "id": 35,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": [],
+    "toolCalls": 4,
+    "seconds": 5.963,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Chole Bhature (Special) from Masala Kitchen 17: 1 item, ₹286, delivery in 28 mins. \n\nReply yes to place it."
+  },
+  {
+    "id": 36,
+    "text": "chicken biryani for two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 5,
+    "seconds": 22.042,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Order #20 placed successfully! It will arrive in about 34 minutes."
+  },
+  {
+    "id": 37,
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "seconds": 9.427,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, Jain food is not available for you (root vegetables like onion and garlic used in available options), but how about gluten-free Jeera Rice from Chaat House 49 for ₹184?"
+  },
+  {
+    "id": 38,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "seconds": 12.539,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, Chinese food is not available for you, as there are no vegetarian Chinese restaurants within your budget that are free of soy. \n\nWould you like to try some delicious Veg Dum Biryani from Masala"
+  },
+  {
+    "id": 39,
+    "text": "make it two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 1,
+    "seconds": 1.939,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Your cart is currently empty. What would you like to order?"
+  },
+  {
+    "id": 40,
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": [],
+    "toolCalls": 4,
+    "seconds": 14.671,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "reply": "Sorry, egg fried rice is not available for you because egg is in your allergen list. Would you like a Hyderabadi Chicken Biryani instead?"
   }
 ]
