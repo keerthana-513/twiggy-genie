@@ -10,3 +10,20 @@ export async function readBody<T extends z.ZodType>(req: Request, schema: T) {
   const issue = parsed.error.issues[0];
   return { error: fail(400, `${issue.path.join(".") || "body"}: ${issue.message}`) };
 }
+
+// An error whose message is safe to show to the user.
+export class AppError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+// Runs a task and turns an AppError into an HTTP error response.
+export async function reply(task: () => Promise<unknown>, status = 200) {
+  try {
+    return Response.json(await task(), { status });
+  } catch (e) {
+    if (e instanceof AppError) return fail(e.status, e.message);
+    throw e;
+  }
+}

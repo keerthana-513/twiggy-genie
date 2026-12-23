@@ -20,3 +20,13 @@ export function distanceKm(lat1: number, lng1: number, lat2: number, lng2: numbe
 
 // Assumption: a rider covers 20 km in an hour, so 3 minutes per km.
 export const travelMinutes = (km: number) => Math.ceil(km * 3);
+
+// The order status is worked out from the time passed, so no background job is needed.
+export function orderStatus(createdAt: Date, etaMinutes: number, now = new Date()) {
+  const passed = (now.getTime() - createdAt.getTime()) / 60000;
+  if (passed >= etaMinutes) return "DELIVERED";
+  if (passed >= etaMinutes * 0.6) return "OUT_FOR_DELIVERY";
+  if (passed >= 3) return "PREPARING";
+  if (passed >= 1) return "ACCEPTED";
+  return "PLACED";
+}

@@ -30,3 +30,15 @@ CREATE TABLE IF NOT EXISTS orders (
   total      INTEGER NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS eta_minutes INTEGER NOT NULL DEFAULT 30;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS cancelled_at TIMESTAMPTZ;
+
+-- One row per preview. It is deleted when used, so it works only once.
+CREATE TABLE IF NOT EXISTS confirmations (
+  id         TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  items      JSONB NOT NULL,
+  total      INTEGER NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL
+);

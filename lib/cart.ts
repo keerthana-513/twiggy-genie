@@ -1,6 +1,7 @@
 import type { User } from "./auth";
 import { dishes, etaMinutes, isOpen, isSafe, restaurants } from "./catalog";
 import { query } from "./db";
+import { AppError } from "./http";
 
 export type Item = { dishId: string; qty: number };
 
@@ -31,4 +32,32 @@ export function view(user: User, items: Item[]) {
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
   return { items: lines, total, over_budget: total > user.budget, large_order: total > 2000,
     eta_minutes: Math.max(0, ...lines.map((l) => l.eta_minutes)) };
+}
+
+export function requireAddress(user: User) {
+  if (user.lat === null || user.lng === null) throw new AppError(400, "Save your address first");
+}
+
+export async function viewCart(user: User) {
+  requireAddress(user);
+  return view(user, await getItems(user.id));
+}
+
+// Sets the quantity of one dish. qty 0 removes it.
+export async function setItem(user: User, dishId: string, qty: number) {
+  requireAddress(user);
+  const restaurantOf = (id: string) => dishes.find((d) => d.id === id)?.restaurant_id;
+  const items = (await getItems(user.id)).filter((i) => i.dishId !== dishId);
+  if (qty > 0) {
+    const why = problem(user, dishId);
+    if (why) throw new AppError(400, why);
+    if (items.some((i) => restaurantOf(i.dishId) !== restaurantOf(dishId)))
+      throw new AppError(409, "Your cart has dishes from another restaurant. Remove them first.");
+    items.push({ dishId, qty });
+  }
+  await query(
+    "INSERT INTO carts (user_id, items) VALUES ($1, $2) ON CONFLICT (user_id) DO UPDATE SET items=$2",
+    [user.id, JSON.stringify(items)],
+  );
+  return view(user, items);
 }

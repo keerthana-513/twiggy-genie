@@ -16,8 +16,9 @@ test("order needs confirmation and cannot be placed twice", async () => {
   const dish = (await call("/api/restaurants")).data.restaurants[0].top_dishes[0];
   const cart = await call("/api/cart", { dishId: dish.id, qty: 1 });
   assert.equal(cart.status, 200, cart.data.error);
-  const { total } = cart.data;
-  assert.equal((await call("/api/orders", { total })).status, 400);
-  assert.equal((await call("/api/orders", { confirm: true, total })).status, 201);
-  assert.equal((await call("/api/orders", { confirm: true, total })).status, 400);
+  assert.equal((await call("/api/orders", {})).status, 400);
+  const preview = await call("/api/orders/preview", {});
+  const confirmationId = preview.data.confirmation_id;
+  assert.equal((await call("/api/orders", { confirmationId })).status, 201);
+  assert.equal((await call("/api/orders", { confirmationId })).status, 400);
 });
