@@ -2,7 +2,7 @@
 
 A food ordering app with a chat agent (Genie) and an MCP server.
 
-#LIVE LINK :
+# LIVE LINK :
 https://twiggy-genie-beta-two.vercel.app/
 
 ## Features
