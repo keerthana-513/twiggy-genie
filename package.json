@@ -10,7 +10,10 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.148",
+    "@ai-sdk/react": "^4.0.214",
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "ai": "^7.1.18",
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",

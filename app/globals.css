@@ -15,3 +15,14 @@ button:disabled { opacity: 0.5; }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 label.check { display: flex; align-items: center; gap: 0.4rem; }
 label.check input { width: auto; accent-color: var(--ink); }
+a { color: var(--ink); }
+main.genie { max-width: 62rem; display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: start; }
+.genie h1 { margin-bottom: 0.5rem; }
+.genie .user > p { text-align: right; font-style: italic; }
+.genie .assistant p { white-space: pre-wrap; }
+.genie small { display: block; opacity: 0.7; }
+.composer { grid-template-columns: 1fr auto; margin-top: 2rem; }
+aside { position: sticky; top: 1rem; border-top: 1px solid var(--ink); }
+.line { display: flex; justify-content: space-between; gap: 1rem; }
+.total { font-weight: 600; }
+@media (max-width: 45rem) { main.genie { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }

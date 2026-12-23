@@ -14,20 +14,21 @@ async function checkedCart(user: User) {
   if (!items.length) throw new AppError(400, "Cart is empty");
   const why = items.map((i) => problem(user, i.dishId)).find(Boolean);
   if (why) throw new AppError(400, why);
-  const cart = view(user, items);
-  if (cart.over_budget) throw new AppError(400, `Total ${cart.total} is above your budget ${user.budget}`);
-  return { items, cart };
+  return { items, cart: view(user, items) };
 }
 
-export async function previewOrder(user: User) {
+// maxTotal is a budget the user gave for this order. Without it the profile budget applies.
+export async function previewOrder(user: User, maxTotal?: number) {
   const { items, cart } = await checkedCart(user);
+  const budget = maxTotal ?? user.budget;
+  if (cart.total > budget) throw new AppError(400, `Total ${cart.total} is above your budget ${budget}`);
   const confirmation_id = randomUUID();
   await query(
     `INSERT INTO confirmations (id, user_id, items, total, expires_at)
      VALUES ($1, $2, $3, $4, now() + make_interval(mins => $5))`,
     [confirmation_id, user.id, JSON.stringify(items), cart.total, MINUTES_VALID],
   );
-  return { confirmation_id, expires_in_minutes: MINUTES_VALID, ...cart };
+  return { confirmation_id, expires_in_minutes: MINUTES_VALID, ...cart, over_budget: false };
 }
 
 export async function placeOrder(user: User, confirmationId: string, confirmLarge = false) {

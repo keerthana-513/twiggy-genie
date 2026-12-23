@@ -82,6 +82,7 @@ export default function Home() {
         </form>
       ) : (
         <form onSubmit={saveProfile}>
+          <p><a href="/genie">Order with Genie →</a></p>
           <h2>Your profile</h2>
           <label>Address<input name="address" required minLength={3} defaultValue={user.address ?? ""} /></label>
           <label>City
