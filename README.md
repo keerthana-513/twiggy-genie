@@ -1,32 +1,41 @@
-# CodeAlpha_LanguageTranslationTool
+# Twiggy Genie
 
-Task 1 of the CodeAlpha Artificial Intelligence Internship.
-
-A web app where you type text, pick source and target languages, and get the translation instantly.
+A food ordering app with a chat agent (Genie) and an MCP server.
 
 ## Features
-- Text input with source language (or auto-detect) and target language selection
-- Translation through Google Translate (via the `deep-translator` library, no API key needed)
-- Clear display of the translated text
-- Copy button (built into the output box)
-- Text-to-speech playback of the translation (gTTS)
+- Signup, login and profile (city, address, diet, allergens, budget)
+- Restaurant menu, cart, orders and order history at `/menu` and `/orders`
+- Genie chat agent at `/genie`
+- MCP server at `/mcp` with 8 tools (Bearer token)
 
-## Tech Stack
-Python, Streamlit, deep-translator, gTTS
+## Stack
+Next.js, TypeScript, PostgreSQL (Neon), Vercel AI SDK with Gemini, MCP SDK, Zod
 
-## Run Locally
-```bash
-git clone https://github.com/<your-username>/CodeAlpha_LanguageTranslationTool.git
-cd CodeAlpha_LanguageTranslationTool
-pip install -r requirements.txt
-streamlit run app.py
-```
-The app opens at http://localhost:8501. An internet connection is required.
+## Setup
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and set `DATABASE_URL` and `GOOGLE_GENERATIVE_AI_API_KEY`
+3. `npm run db:setup`
+4. `npm run dev`, then open http://localhost:3000
 
-## How It Works
-1. The user enters text and chooses the languages.
-2. The text is sent to the Google Translate service through `deep-translator`.
-3. The translated text is shown on screen, with a copy button and an optional audio player.
+## Tests and eval
+- `npm test` and `npm run eval` (keep `npm run dev` running in another terminal)
 
-## Author
-<Your Name> - CodeAlpha AI Intern
+## Safety
+- Tools never accept a user id; the user comes from the login token
+- Chat messages can only make diet and allergy limits stricter
+- The chat places an order only after a clear "yes" to a preview
+- Orders above ₹2,000 need a second confirmation
+- Restaurant descriptions are never passed to the model
+
+## Eval results
+Run on 2026-12-23, 40 of 40 intents.
+
+| Measure | Result |
+| --- | --- |
+| Task success | 36/40 (90%) |
+| Intents with a constraint violation | 0 |
+| Average tool calls | 3.2 |
+| Average latency | 12.0 s |
+| Cost | $0 on the free tier |
+
+Failed intents: 15, 23, 29, 34.
